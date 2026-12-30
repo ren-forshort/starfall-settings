@@ -1,6 +1,21 @@
-# StarFall Settings
+<div align="center">
+  <img src="assets/starfall-settings.svg" alt="StarFall Settings Logo" width="128" height="128" />
+  <h1>StarFall Settings</h1>
+  <p><strong>A lightweight, native C++17 / Qt6 + KDE Frameworks 6 desktop customization center for KDE Plasma 6 (Wayland).</strong></p>
+  <p>
+    <a href="https://github.com/ren-forshort/starfall-settings/actions/workflows/ci.yml"><img src="https://github.com/ren-forshort/starfall-settings/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+    <img src="https://img.shields.io/badge/C%2B%2B-17-8fa8ff?style=flat&logo=cplusplus&logoColor=white" alt="C++17" />
+    <img src="https://img.shields.io/badge/Qt6-KF6-7ce8ff?style=flat&logo=qt&logoColor=0f121b" alt="Qt6 & KF6" />
+    <img src="https://img.shields.io/badge/KDE%20Plasma-6%20Wayland-6f7cff?style=flat&logo=kde&logoColor=white" alt="KDE Plasma 6" />
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-a8c2ff?style=flat" alt="MIT License" /></a>
+  </p>
+</div>
 
-A lightweight, native **C++17 / Qt6 + KDE Frameworks 6** desktop customization center for **KDE Plasma 6 (Wayland)**. Built with a translucent, KWin-blurred celestial glass aesthetic, it delivers instant live sliders, toggles, visual theme switching, and bottom-right system tray management in a single compact stripped binary (`~29 MB` RSS when open, `0 KB` when closed).
+<p align="center">
+  <img src="assets/preview.png" alt="StarFall Settings Preview" width="880" />
+</p>
+
+Built with a translucent, KWin-blurred celestial glass aesthetic, StarFall Settings delivers instant live sliders, toggles, visual theme switching, and bottom-right system tray management in a single ~392 KB stripped binary (`~29 MB` RSS when open, `0 KB` when closed).
 
 > **Building on top of this project with AI agents or contributors?** See [AGENTS.md](AGENTS.md) for the complete architecture reference, exact D-Bus/config contracts, invariants, and step-by-step extension recipes.
 
@@ -87,11 +102,14 @@ starfall-settings/
 ├── AGENTS.md                           # Complete architecture & contributor/AI-agent instruction manual
 ├── .github/workflows/ci.yml            # Arch Linux CI build & unit tests
 ├── assets/
+│   ├── preview.png                     # Desktop UI preview screenshot
 │   ├── starfall-settings.desktop       # XDG application menu entry
 │   └── starfall-settings.svg           # StarFall Settings vector icon
 ├── themes/
 │   ├── THEME_AUTHORING_GUIDE.md        # Theme pack JSON schema & authoring guide
-│   └── starfall-midnight/theme.json    # Starter StarFall Midnight theme pack
+│   └── starfall-midnight/
+│       ├── preview.png                 # 640×360 theme card preview
+│       └── theme.json                  # Starter StarFall Midnight theme pack
 ├── src/
 │   ├── main.cpp                        # QApplication entrypoint
 │   ├── ConfigBackend.h                 # Data structs (SystemSettings, ThemePack, TrayState, etc.) & backend API
