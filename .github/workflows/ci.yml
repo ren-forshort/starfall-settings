@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:base-devel
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Qt6 & KF6 build dependencies
+        run: |
+          pacman -Syu --noconfirm --needed cmake ninja qt6-base kwindowsystem zlib
+
+      - name: Configure (Release)
+        run: |
+          cmake -B build -S . -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+
+      - name: Build
+        run: |
+          cmake --build build -j"$(nproc)"
+
+      - name: Run unit tests
+        run: |
+          ctest --test-dir build --output-on-failure
