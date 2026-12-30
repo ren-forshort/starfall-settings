@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=StarFall Settings
+GenericName=Desktop Customization Center
+Comment=Control borders, translucent panels, bottom-right tray icons, Konsole & Dolphin blur, tiling, animations, GameMode, and M900 mouse
+Exec=starfall-settings
+Icon=starfall-settings
+Terminal=false
+Categories=Settings;DesktopSettings;Qt;KDE;
+Keywords=starfall;caelestia;theme;border;panel;blur;tray;krohnkite;gamemode;mouse;tiling;
+StartupWMClass=starfall-settings
