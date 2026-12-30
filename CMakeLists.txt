@@ -4,6 +4,7 @@ project(starfall-settings VERSION 1.0.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTORCC ON)
 
 include(GNUInstallDirs)
 include(CTest)
@@ -38,6 +39,7 @@ add_executable(starfall-settings
     src/MainWindow.cpp
     src/Widgets.h
     src/MainWindow.h
+    assets/resources.qrc
 )
 
 target_link_libraries(starfall-settings PRIVATE
@@ -59,6 +61,9 @@ install(TARGETS starfall-settings
 )
 install(FILES assets/starfall-settings.svg
     DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps
+)
+install(FILES assets/starfall-settings.png
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/256x256/apps
 )
 install(FILES assets/starfall-settings.desktop
     DESTINATION ${CMAKE_INSTALL_DATADIR}/applications

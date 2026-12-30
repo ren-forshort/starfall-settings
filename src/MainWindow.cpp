@@ -19,14 +19,9 @@
 
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
     setWindowTitle(QStringLiteral("StarFall Settings"));
-    QIcon appIcon = QIcon::fromTheme(QStringLiteral("starfall-settings"));
+    QIcon appIcon(QStringLiteral(":/starfall-settings.png"));
     if (appIcon.isNull()) {
-        const QString svgPath = QDir::homePath() + QStringLiteral("/.local/share/icons/hicolor/scalable/apps/starfall-settings.svg");
-        if (QFile::exists(svgPath)) {
-            appIcon = QIcon(svgPath);
-        } else {
-            appIcon = QIcon(QDir::homePath() + QStringLiteral("/.local/share/icons/hicolor/256x256/apps/starfall-settings.png"));
-        }
+        appIcon = QIcon::fromTheme(QStringLiteral("starfall-settings"));
     }
     setWindowIcon(appIcon);
     resize(920, 650);
@@ -286,6 +281,17 @@ void MainWindow::applyStarFallStyle() {
     )").arg(acc, accL);
 
     setStyleSheet(qss);
+
+    // Refresh custom StarFall outline tab icons with current theme accent
+    if (m_navGroup) {
+        const QColor normalCol(202, 214, 240, 200);
+        const QColor activeCol = m_accent.isValid() ? m_accent.lighter(130) : QColor(175, 202, 255);
+        for (int i = 0; i < 8; ++i) {
+            if (auto *btn = m_navGroup->button(i)) {
+                btn->setIcon(makeStarFallNavIcon(i, normalCol, activeCol));
+            }
+        }
+    }
     update();
 }
 
@@ -311,36 +317,58 @@ void MainWindow::buildUi() {
     sideLay->setContentsMargins(14, 18, 14, 14);
     sideLay->setSpacing(4);
 
-    auto *title = new QLabel(QStringLiteral("✦ StarFall Settings"), sidebar);
+    auto *brandRow = new QHBoxLayout();
+    brandRow->setContentsMargins(2, 0, 0, 0);
+    brandRow->setSpacing(10);
+
+    auto *logoLbl = new QLabel(sidebar);
+    QPixmap logoPm(QStringLiteral(":/starfall-settings.png"));
+    if (!logoPm.isNull()) {
+        logoPm = logoPm.scaled(64, 64, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+        logoPm.setDevicePixelRatio(2.0);
+        logoLbl->setPixmap(logoPm);
+    }
+    logoLbl->setFixedSize(32, 32);
+
+    auto *brandText = new QVBoxLayout();
+    brandText->setContentsMargins(0, 0, 0, 0);
+    brandText->setSpacing(1);
+    auto *title = new QLabel(QStringLiteral("StarFall Settings"), sidebar);
     title->setObjectName(QStringLiteral("AppTitle"));
-    auto *sub = new QLabel(QStringLiteral("Celestial Plasma 6 Tweaks"), sidebar);
+    auto *sub = new QLabel(QStringLiteral("Celestial Plasma 6"), sidebar);
     sub->setObjectName(QStringLiteral("AppSub"));
-    sideLay->addWidget(title);
-    sideLay->addWidget(sub);
+    brandText->addWidget(title);
+    brandText->addWidget(sub);
+
+    brandRow->addWidget(logoLbl, 0, Qt::AlignVCenter);
+    brandRow->addLayout(brandText, 1);
+    sideLay->addLayout(brandRow);
     sideLay->addSpacing(14);
 
     m_navGroup = new QButtonGroup(this);
     m_navGroup->setExclusive(true);
 
-    struct NavItem { const char *icon; const char *label; };
-    const NavItem items[] = {
-        {"preferences-desktop-theme", "Themes"},
-        {"view-fullscreen", "Borders && Corners"},
-        {"configure", "Panel && Blur"},
-        {"preferences-desktop-notification-bell", "Bottom-Right Icons"},
-        {"utilities-terminal", "Terminal && Dolphin"},
-        {"view-grid", "Tiling && Animations"},
-        {"input-gamepad-symbolic", "GameMode && Mouse"},
-        {"preferences-desktop-keyboard", "Shortcuts"},
+    const char *labels[8] = {
+        "Themes",
+        "Borders && Corners",
+        "Panel && Blur",
+        "Bottom-Right Icons",
+        "Terminal && Dolphin",
+        "Tiling && Animations",
+        "GameMode && Mouse",
+        "Shortcuts",
     };
 
+    const QColor normalIconCol(202, 214, 240, 200);
+    const QColor activeIconCol = m_accent.isValid() ? m_accent.lighter(130) : QColor(175, 202, 255);
+
     for (int i = 0; i < 8; ++i) {
-        auto *btn = new QPushButton(QIcon::fromTheme(QString::fromLatin1(items[i].icon)),
-                                    QStringLiteral("  ") + QString::fromLatin1(items[i].label), sidebar);
+        auto *btn = new QPushButton(makeStarFallNavIcon(i, normalIconCol, activeIconCol),
+                                    QStringLiteral("  ") + QString::fromLatin1(labels[i]), sidebar);
         btn->setObjectName(QStringLiteral("NavBtn"));
         btn->setCheckable(true);
         btn->setCursor(Qt::PointingHandCursor);
-        btn->setIconSize(QSize(16, 16));
+        btn->setIconSize(QSize(18, 18));
         m_navGroup->addButton(btn, i);
         sideLay->addWidget(btn);
         if (i == 0) btn->setChecked(true);

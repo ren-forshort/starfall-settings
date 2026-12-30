@@ -5,6 +5,7 @@
 #include <QEnterEvent>
 #include <QFrame>
 #include <QHBoxLayout>
+#include <QIcon>
 #include <QLabel>
 #include <QMouseEvent>
 #include <QPainter>
@@ -402,3 +403,96 @@ private:
     bool m_active = false;
     ThemePreviewCanvas *m_canvas = nullptr;
 };
+
+inline QIcon makeStarFallNavIcon(int index, const QColor &normalColor, const QColor &activeColor) {
+    auto render = [index](const QColor &col) -> QPixmap {
+        const qreal dpr = 2.0;
+        const int sz = 18;
+        QPixmap pm(int(sz * dpr), int(sz * dpr));
+        pm.setDevicePixelRatio(dpr);
+        pm.fill(Qt::transparent);
+
+        QPainter p(&pm);
+        p.setRenderHint(QPainter::Antialiasing, true);
+        p.scale(sz / 20.0, sz / 20.0);
+
+        QPen pen(col, 1.55, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin);
+        p.setPen(pen);
+        p.setBrush(Qt::NoBrush);
+
+        switch (index) {
+        case 0: { // Themes — 4-point StarFall sparkle
+            QPainterPath star;
+            star.moveTo(9.5, 2.5);
+            star.quadTo(9.5, 9.5, 16.5, 9.5);
+            star.quadTo(9.5, 9.5, 9.5, 16.5);
+            star.quadTo(9.5, 9.5, 2.5, 9.5);
+            star.quadTo(9.5, 9.5, 9.5, 2.5);
+            p.drawPath(star);
+            // Tiny companion star dot
+            p.setPen(Qt::NoPen);
+            p.setBrush(col);
+            p.drawEllipse(QPointF(16.0, 4.2), 1.15, 1.15);
+            break;
+        }
+        case 1: { // Borders & Corners — rounded frame with subtle corner accent
+            p.drawRoundedRect(QRectF(3.2, 3.2, 13.6, 13.6), 4.0, 4.0);
+            p.drawLine(QPointF(7.0, 10.0), QPointF(13.0, 10.0));
+            p.drawLine(QPointF(10.0, 7.0), QPointF(10.0, 13.0));
+            break;
+        }
+        case 2: { // Panel & Blur — twin StarFall sliders
+            p.drawLine(QPointF(2.8, 6.8), QPointF(6.2, 6.8));
+            p.drawLine(QPointF(10.6, 6.8), QPointF(17.2, 6.8));
+            p.drawEllipse(QPointF(8.4, 6.8), 2.2, 2.2);
+
+            p.drawLine(QPointF(2.8, 13.2), QPointF(10.4, 13.2));
+            p.drawLine(QPointF(14.8, 13.2), QPointF(17.2, 13.2));
+            p.drawEllipse(QPointF(12.6, 13.2), 2.2, 2.2);
+            break;
+        }
+        case 3: { // Bottom-Right Icons — minimal dock pill with right-aligned tray dots
+            p.drawRoundedRect(QRectF(2.2, 6.2, 15.6, 7.6), 3.4, 3.4);
+            p.setPen(Qt::NoPen);
+            p.setBrush(col);
+            p.drawEllipse(QPointF(10.6, 10.0), 1.05, 1.05);
+            p.drawEllipse(QPointF(13.2, 10.0), 1.05, 1.05);
+            p.drawEllipse(QPointF(15.4, 10.0), 1.05, 1.05);
+            break;
+        }
+        case 4: { // Terminal & Dolphin — minimal window with >_ prompt
+            p.drawRoundedRect(QRectF(2.5, 3.6, 15.0, 12.8), 2.6, 2.6);
+            p.drawLine(QPointF(6.2, 8.2), QPointF(8.8, 10.4));
+            p.drawLine(QPointF(8.8, 10.4), QPointF(6.2, 12.6));
+            p.drawLine(QPointF(10.8, 12.6), QPointF(13.8, 12.6));
+            break;
+        }
+        case 5: { // Tiling & Animations — 3-pane tiled grid
+            p.drawRoundedRect(QRectF(2.6, 3.0, 6.4, 14.0), 2.0, 2.0);
+            p.drawRoundedRect(QRectF(11.0, 3.0, 6.4, 6.0), 2.0, 2.0);
+            p.drawRoundedRect(QRectF(11.0, 11.0, 6.4, 6.0), 2.0, 2.0);
+            break;
+        }
+        case 6: { // GameMode & Mouse — sleek minimal wireless mouse outline
+            p.drawRoundedRect(QRectF(5.2, 2.4, 9.6, 15.2), 4.8, 4.8);
+            p.drawLine(QPointF(10.0, 5.6), QPointF(10.0, 8.6));
+            break;
+        }
+        case 7: { // Shortcuts — minimal keycap outline with star/command mark
+            p.drawRoundedRect(QRectF(3.0, 3.4, 14.0, 13.2), 3.2, 3.2);
+            p.drawRoundedRect(QRectF(7.6, 7.6, 4.8, 4.8), 1.4, 1.4);
+            break;
+        }
+        default:
+            break;
+        }
+        p.end();
+        return pm;
+    };
+
+    QIcon icon;
+    icon.addPixmap(render(normalColor), QIcon::Normal, QIcon::Off);
+    icon.addPixmap(render(activeColor), QIcon::Normal, QIcon::On);
+    icon.addPixmap(render(activeColor), QIcon::Active, QIcon::On);
+    return icon;
+}
